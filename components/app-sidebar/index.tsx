@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { ComponentProps } from "react";
-import { ChevronDown, Home, LucideIcon } from "lucide-react";
+import { ChevronDown, Home, Layers, LucideIcon } from "lucide-react";
 import {
   Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
+  SidebarFooter,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupAction,
+  SidebarGroupContent,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuButton,
   SidebarMenuSub,
-  SidebarMenuSubButton,
   SidebarMenuSubItem,
+  SidebarMenuSubButton,
 } from "@/components/ui/sidebar";
 import {
   Collapsible,
@@ -35,6 +36,11 @@ const items: ItemI[] = [
     title: "Home",
     url: "/",
     icon: Home,
+  },
+  {
+    title: "Topics",
+    url: "/topics",
+    icon: Layers,
   },
 ];
 
