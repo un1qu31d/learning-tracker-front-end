@@ -35,7 +35,7 @@ export default function RootLayout({
     >
       <body>
         <SidebarProvider>
-          <AppSidebar variant="inset" />
+          <AppSidebar variant="inset" collapsible="icon" />
           <SidebarInset>
             <main>
               <SidebarTrigger />
