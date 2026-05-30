@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ComponentProps } from "react";
-import { ChevronDown, Home, Layers, LucideIcon } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import {
   Sidebar,
   SidebarHeader,
@@ -22,27 +22,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-
-type ItemI = {
-  title: string;
-  url?: string;
-  icon?: LucideIcon;
-  items?: ItemI[];
-};
-
-// Menu items.
-const items: ItemI[] = [
-  {
-    title: "Home",
-    url: "/",
-    icon: Home,
-  },
-  {
-    title: "Topics",
-    url: "/topics",
-    icon: Layers,
-  },
-];
+import { items } from "./items";
+import { ItemI } from "./types";
 
 function ItemButtonBody({ item }: { item: ItemI }) {
   return (
@@ -67,8 +48,8 @@ function ItemButton({ item }: { item: ItemI }) {
 }
 
 function Item({ item, isSub = false }: { item: ItemI; isSub?: boolean }) {
-  const ItemComp = isSub ? SidebarMenuSubItem : SidebarMenuItem;
-  const ButtonComp = isSub ? SidebarMenuSubButton : SidebarMenuButton;
+  const ItemComp = isSub ? SidebarMenuItem : SidebarMenuItem;
+  const ButtonComp = isSub ? SidebarMenuButton : SidebarMenuButton;
 
   return (
     <ItemComp>
