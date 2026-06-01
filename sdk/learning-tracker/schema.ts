@@ -437,29 +437,6 @@ export interface components {
          * @enum {string}
          */
         SubjectStatus: SubjectStatus;
-        CreateSubjectBodyDto: {
-            /**
-             * @description The title of the subject
-             * @example JavaScript Fundamentals
-             */
-            title: string;
-            /**
-             * @description An optional description of the subject
-             * @example Core concepts of JavaScript including variables, functions, and closures.
-             */
-            description?: string;
-            /**
-             * @description The completion status of the subject
-             * @default pending
-             * @example pending
-             */
-            status: components["schemas"]["SubjectStatus"];
-            /**
-             * @description The ID of the parent subject (for hierarchical organization)
-             * @example 1
-             */
-            parentId?: number | null;
-        };
         SubjectDto: {
             /**
              * @description The unique identifier of the subject
@@ -487,6 +464,33 @@ export interface components {
              * @example 1
              */
             parentId?: number | null;
+            /** @description The children subjects nested under this subject */
+            children?: components["schemas"]["SubjectDto"][];
+        };
+        CreateSubjectBodyDto: {
+            /**
+             * @description The title of the subject
+             * @example JavaScript Fundamentals
+             */
+            title: string;
+            /**
+             * @description An optional description of the subject
+             * @example Core concepts of JavaScript including variables, functions, and closures.
+             */
+            description?: string;
+            /**
+             * @description The completion status of the subject
+             * @default pending
+             * @example pending
+             */
+            status: components["schemas"]["SubjectStatus"];
+            /**
+             * @description The ID of the parent subject (for hierarchical organization)
+             * @example 1
+             */
+            parentId?: number | null;
+            /** @description The children subjects nested under this subject */
+            children?: components["schemas"]["SubjectDto"][];
         };
         UpdateSubjectBodyDto: {
             /**
@@ -510,6 +514,8 @@ export interface components {
              * @example 1
              */
             parentId?: number | null;
+            /** @description The children subjects nested under this subject */
+            children?: components["schemas"]["SubjectDto"][];
         };
     };
     responses: never;
@@ -527,8 +533,8 @@ export type CreateUnitBodyDto = components['schemas']['CreateUnitBodyDto'];
 export type UpdateUnitBodyDto = components['schemas']['UpdateUnitBodyDto'];
 export type CreatePartBodyDto = components['schemas']['CreatePartBodyDto'];
 export type UpdatePartBodyDto = components['schemas']['UpdatePartBodyDto'];
-export type CreateSubjectBodyDto = components['schemas']['CreateSubjectBodyDto'];
 export type SubjectDto = components['schemas']['SubjectDto'];
+export type CreateSubjectBodyDto = components['schemas']['CreateSubjectBodyDto'];
 export type UpdateSubjectBodyDto = components['schemas']['UpdateSubjectBodyDto'];
 export type $defs = Record<string, never>;
 export interface operations {

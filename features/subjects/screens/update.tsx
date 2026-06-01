@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { SubjectDto, SubjectStatus } from "@/features/subjects/types";
+import { updateSubject } from "@/features/subjects/actions/update";
+
+interface Props {
+  subject: SubjectDto;
+  subjects: SubjectDto[];
+}
+
+export function UpdateSubjectScreen({ subject, subjects }: Props) {
+  const updateWithId = updateSubject.bind(null, subject.id);
+  const otherSubjects = subjects.filter((s) => s.id !== subject.id);
+
+  return (
+    <div className="flex flex-col gap-6 p-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Edit Subject</h1>
+        <Button asChild variant="outline">
+          <Link href={`/subjects/${subject.id}`}>Back</Link>
+        </Button>
+      </div>
+      <form action={updateWithId} className="flex max-w-lg flex-col gap-4">
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="title">Title</FieldLabel>
+            <Input
+              id="title"
+              name="title"
+              required
+              defaultValue={subject.title}
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="description">Description</FieldLabel>
+            <textarea
+              id="description"
+              name="description"
+              defaultValue={subject.description ?? ""}
+              placeholder="Optional description"
+              className="h-24 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            />
+          </Field>
+          <Field>
+            <FieldLabel>Status</FieldLabel>
+            <Select name="status" defaultValue={subject.status}>
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={SubjectStatus.pending}>Pending</SelectItem>
+                <SelectItem value={SubjectStatus.in_progress}>
+                  In Progress
+                </SelectItem>
+                <SelectItem value={SubjectStatus.completed}>
+                  Completed
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+          {otherSubjects.length > 0 && (
+            <Field>
+              <FieldLabel>Parent Subject</FieldLabel>
+              <Select
+                name="parentId"
+                defaultValue={
+                  subject.parentId != null
+                    ? String(subject.parentId)
+                    : undefined
+                }
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="None (root subject)" />
+                </SelectTrigger>
+                <SelectContent>
+                  {otherSubjects.map((s) => (
+                    <SelectItem key={s.id} value={String(s.id)}>
+                      {s.title}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+          )}
+        </FieldGroup>
+        <Button type="submit" className="w-fit">
+          Save Changes
+        </Button>
+      </form>
+    </div>
+  );
+}
