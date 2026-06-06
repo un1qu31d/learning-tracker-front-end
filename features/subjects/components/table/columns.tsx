@@ -36,12 +36,12 @@ export const columns: ColumnDef<SubjectDto>[] = [
     accessorKey: "parentId",
     header: "Parent ID",
     cell: ({ row }) =>
-      row.original.parentId != null ? (
+      row.original.parent?.id != null ? (
         <Link
-          href={`/subjects/${row.original.parentId}`}
+          href={`/subjects/${row.original.parent.id}`}
           className="hover:underline"
         >
-          {row.original.parentId}
+          {row.original.parent.id}
         </Link>
       ) : (
         "-"

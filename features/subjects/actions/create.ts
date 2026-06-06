@@ -9,26 +9,15 @@ export async function createSubject(formData: FormData) {
   const title = formData.get("title") as string;
   const description = formData.get("description") as string;
   const status = formData.get("status") as SubjectStatus;
-  const parentIdRaw = formData.get("parentId") as string;
-  const parentId = parentIdRaw ? Number(parentIdRaw) : null;
+  const parentIdRaw = formData.get("parent") as string;
+  const parent = parentIdRaw ? JSON.parse(parentIdRaw) : null;
 
   await client.POST("/subjects", {
     body: {
       title,
       status,
       ...(description && { description }),
-      parentId,
-    },
-    bodySerializer(body) {
-      const params = new URLSearchParams();
-      for (const [key, value] of Object.entries(
-        body as Record<string, unknown>,
-      )) {
-        if (value !== undefined && value !== null) {
-          params.append(key, String(value));
-        }
-      }
-      return params.toString();
+      parent: parent ? parent : null,
     },
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });

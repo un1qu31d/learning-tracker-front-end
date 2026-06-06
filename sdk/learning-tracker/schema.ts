@@ -459,11 +459,8 @@ export interface components {
              * @example pending
              */
             status: components["schemas"]["SubjectStatus"];
-            /**
-             * @description The ID of the parent subject (for hierarchical organization)
-             * @example 1
-             */
-            parentId?: number | null;
+            /** @description The parent subject (for hierarchical organization) */
+            parent?: components["schemas"]["SubjectDto"] | null;
             /** @description The children subjects nested under this subject */
             children?: components["schemas"]["SubjectDto"][];
         };
@@ -484,11 +481,8 @@ export interface components {
              * @example pending
              */
             status: components["schemas"]["SubjectStatus"];
-            /**
-             * @description The ID of the parent subject (for hierarchical organization)
-             * @example 1
-             */
-            parentId?: number | null;
+            /** @description The parent subject (for hierarchical organization) */
+            parent?: components["schemas"]["SubjectDto"] | null;
             /** @description The children subjects nested under this subject */
             children?: components["schemas"]["SubjectDto"][];
         };
@@ -509,11 +503,8 @@ export interface components {
              * @example pending
              */
             status: components["schemas"]["SubjectStatus"];
-            /**
-             * @description The ID of the parent subject (for hierarchical organization)
-             * @example 1
-             */
-            parentId?: number | null;
+            /** @description The parent subject (for hierarchical organization) */
+            parent?: components["schemas"]["SubjectDto"] | null;
             /** @description The children subjects nested under this subject */
             children?: components["schemas"]["SubjectDto"][];
         };

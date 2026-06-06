@@ -67,13 +67,16 @@ export function CreateSubjectScreen({ subjects }: Props) {
           {subjects.length > 0 && (
             <Field>
               <FieldLabel>Parent Subject</FieldLabel>
-              <Select name="parentId">
+              <Select name="parent">
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="None (root subject)" />
                 </SelectTrigger>
                 <SelectContent>
                   {subjects.map((subject) => (
-                    <SelectItem key={subject.id} value={String(subject.id)}>
+                    <SelectItem
+                      key={subject.id}
+                      value={JSON.stringify(subject)}
+                    >
                       {subject.title}
                     </SelectItem>
                   ))}

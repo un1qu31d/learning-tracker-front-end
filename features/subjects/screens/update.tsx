@@ -73,10 +73,12 @@ export function UpdateSubjectScreen({ subject, subjects }: Props) {
             <Field>
               <FieldLabel>Parent Subject</FieldLabel>
               <Select
-                name="parentId"
+                name="parent"
                 defaultValue={
-                  subject.parentId != null
-                    ? String(subject.parentId)
+                  subject.parent != null
+                    ? JSON.stringify(
+                        otherSubjects.find((s) => s.id === subject.parent?.id),
+                      )
                     : undefined
                 }
               >
@@ -85,7 +87,7 @@ export function UpdateSubjectScreen({ subject, subjects }: Props) {
                 </SelectTrigger>
                 <SelectContent>
                   {otherSubjects.map((s) => (
-                    <SelectItem key={s.id} value={String(s.id)}>
+                    <SelectItem key={s.id} value={JSON.stringify(s)}>
                       {s.title}
                     </SelectItem>
                   ))}
