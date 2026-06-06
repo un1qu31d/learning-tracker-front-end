@@ -1,6 +1,7 @@
-import { notFound } from "next/navigation";
-import client from "@/sdk/learning-tracker";
 import { UpdateSubjectScreen } from "@/features/subjects/screens/update";
+import { flattenSubjects } from "@/features/subjects/utils";
+import client from "@/sdk/learning-tracker";
+import { notFound } from "next/navigation";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -9,12 +10,15 @@ interface Props {
 export default async function UpdateSubjectPage({ params }: Props) {
   const { id } = await params;
 
-  const [{ data: subject }, { data: subjects = [] }] = await Promise.all([
+  const [{ data: subject }, { data: rootSubjects = [] }] = await Promise.all([
     client.GET("/subjects/{id}", {
       params: { path: { id: Number(id) } },
     }),
     client.GET("/subjects"),
   ]);
+  const subjects = flattenSubjects(
+    rootSubjects as Parameters<typeof flattenSubjects>[0],
+  );
 
   if (!subject) notFound();
 

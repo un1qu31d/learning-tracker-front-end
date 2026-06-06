@@ -46,6 +46,9 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
             <Link href="/subjects">Back</Link>
           </Button>
           <Button asChild>
+            <Link href={`/subjects/${subject.id}/create`}>Add Sub-Subject</Link>
+          </Button>
+          <Button asChild>
             <Link href={`/subjects/${subject.id}/update`}>Edit</Link>
           </Button>
           <form action={deleteWithId}>

@@ -15,10 +15,13 @@ import { SubjectDto, SubjectStatus } from "@/features/subjects/types";
 import Link from "next/link";
 
 interface Props {
+  subject?: SubjectDto;
   subjects: SubjectDto[];
 }
 
-export function CreateSubjectScreen({ subjects }: Props) {
+export function CreateSubjectScreen({ subject, subjects }: Props) {
+  const parent = subject ? subject : null;
+
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
@@ -67,7 +70,14 @@ export function CreateSubjectScreen({ subjects }: Props) {
           {subjects.length > 0 && (
             <Field>
               <FieldLabel>Parent Subject</FieldLabel>
-              <Select name="parent">
+              <Select
+                name="parent"
+                defaultValue={
+                  parent != null
+                    ? JSON.stringify(subjects.find((s) => s.id === parent?.id))
+                    : undefined
+                }
+              >
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="None (root subject)" />
                 </SelectTrigger>
