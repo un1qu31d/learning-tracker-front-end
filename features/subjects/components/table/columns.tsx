@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { ColumnDef } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
-import { SubjectDto } from "@/features/subjects/types";
 import { deleteSubject } from "@/features/subjects/actions/delete";
+import { SubjectDto } from "@/features/subjects/types";
+import Link from "next/link";
 
 export const columns: ColumnDef<SubjectDto>[] = [
   {

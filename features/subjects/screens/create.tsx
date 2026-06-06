@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -11,8 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { SubjectDto, SubjectStatus } from "@/features/subjects/types";
 import { createSubject } from "@/features/subjects/actions/create";
+import { SubjectDto, SubjectStatus } from "@/features/subjects/types";
+import Link from "next/link";
 
 interface Props {
   subjects: SubjectDto[];

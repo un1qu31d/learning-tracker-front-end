@@ -1,9 +1,9 @@
 "use server";
 
-import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import client from "@/sdk/learning-tracker";
 import { SubjectStatus } from "@/sdk/learning-tracker/schema";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 export async function updateSubject(id: number, formData: FormData) {
   const title = formData.get("title") as string;
@@ -23,7 +23,7 @@ export async function updateSubject(id: number, formData: FormData) {
     bodySerializer(body) {
       const params = new URLSearchParams();
       for (const [key, value] of Object.entries(
-        body as Record<string, unknown>
+        body as Record<string, unknown>,
       )) {
         if (value !== undefined && value !== null) {
           params.append(key, String(value));

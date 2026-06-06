@@ -1,8 +1,8 @@
 "use server";
 
-import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import client from "@/sdk/learning-tracker";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 export async function deleteSubject(id: number) {
   await client.DELETE("/subjects/{id}", {

@@ -1,6 +1,6 @@
+export { SubjectStatus } from "@/sdk/learning-tracker/schema";
 export type {
-  SubjectDto,
   CreateSubjectBodyDto,
+  SubjectDto,
   UpdateSubjectBodyDto,
 } from "@/sdk/learning-tracker/schema";
-export { SubjectStatus } from "@/sdk/learning-tracker/schema";

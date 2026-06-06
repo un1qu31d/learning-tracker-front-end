@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { DataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
-import { SubjectDto } from "@/features/subjects/types";
 import { columns } from "@/features/subjects/components/table/columns";
+import { SubjectDto } from "@/features/subjects/types";
+import Link from "next/link";
 
 interface Props {
   subjects: SubjectDto[];
