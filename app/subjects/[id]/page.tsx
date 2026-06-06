@@ -11,10 +11,8 @@ async function buildAncestors(
 ): Promise<Array<{ id: number; title: string }>> {
   const ancestors: Array<{ id: number; title: string }> = [];
   let currentId = parentId ?? null;
-  console.log(currentId);
 
   while (currentId != null) {
-    console.log(currentId);
     const { data } = await client.GET("/subjects/{id}", {
       params: { path: { id: currentId } },
     });
