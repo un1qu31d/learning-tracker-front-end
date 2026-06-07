@@ -4,13 +4,14 @@ import client from "@/sdk/learning-tracker";
 import { SubjectStatus } from "@/sdk/learning-tracker/schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import qs from "qs";
 
 export async function createSubject(formData: FormData) {
   const title = formData.get("title") as string;
   const description = formData.get("description") as string;
   const status = formData.get("status") as SubjectStatus;
-  const parentIdRaw = formData.get("parent") as string;
-  const parent = parentIdRaw ? JSON.parse(parentIdRaw) : null;
+  const parentRaw = formData.get("parent") as string;
+  const parent = parentRaw ? JSON.parse(parentRaw) : null;
 
   await client.POST("/subjects", {
     body: {
@@ -19,6 +20,7 @@ export async function createSubject(formData: FormData) {
       ...(description && { description }),
       parent: parent ? parent : null,
     },
+    bodySerializer: qs.stringify,
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
 
