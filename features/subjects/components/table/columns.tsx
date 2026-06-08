@@ -8,10 +8,6 @@ import Link from "next/link";
 
 export const columns: ColumnDef<SubjectDto>[] = [
   {
-    accessorKey: "id",
-    header: "ID",
-  },
-  {
     accessorKey: "title",
     header: "Title",
     cell: ({ row }) => (
@@ -33,19 +29,11 @@ export const columns: ColumnDef<SubjectDto>[] = [
     ),
   },
   {
-    accessorKey: "parentId",
-    header: "Parent ID",
-    cell: ({ row }) =>
-      row.original.parent?.id != null ? (
-        <Link
-          href={`/subjects/${row.original.parent.id}`}
-          className="hover:underline"
-        >
-          {row.original.parent.id}
-        </Link>
-      ) : (
-        "-"
-      ),
+    accessorKey: "childrenCount",
+    header: "Children",
+    cell: ({ row }) => (
+      <span className="capitalize">{row.original.children?.length ?? 0}</span>
+    ),
   },
   {
     id: "actions",
