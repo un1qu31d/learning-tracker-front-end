@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "gen:schema:learning-tracker": "openapi-typescript http://localhost:3000/api-json -o sdk/learning-tracker/schema.ts --root-types --root-types-no-schema-prefix --enum"
+    "gen:schema:learning-tracker": "openapi-typescript http://localhost:3000/api-json -o sdk/learning-tracker/schema.ts --root-types --root-types-no-schema-prefix"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

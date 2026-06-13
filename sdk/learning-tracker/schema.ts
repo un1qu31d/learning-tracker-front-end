@@ -236,7 +236,7 @@ export interface components {
          * @description The completion status of the topic
          * @enum {string}
          */
-        TopicStatus: TopicStatus;
+        TopicStatus: "completed" | "in_progress" | "pending";
         CreateTopicBodyDto: {
             /**
              * @description The title of the topic
@@ -259,7 +259,7 @@ export interface components {
          * @description The completion status of the unit
          * @enum {string}
          */
-        UnitStatus: UnitStatus;
+        UnitStatus: "completed" | "in_progress" | "pending";
         TopicDto: {
             /**
              * @description The unique identifier of the topic
@@ -289,7 +289,7 @@ export interface components {
          * @description The completion status of the part
          * @enum {string}
          */
-        PartStatus: PartStatus;
+        PartStatus: "completed" | "in_progress" | "pending";
         PartDto: {
             /**
              * @description The unique identifier of the part
@@ -436,7 +436,7 @@ export interface components {
          * @description The completion status of the subject
          * @enum {string}
          */
-        SubjectStatus: SubjectStatus;
+        SubjectStatus: "pending" | "in_progress" | "completed";
         SubjectDto: {
             /**
              * @description The unique identifier of the subject
@@ -515,8 +515,11 @@ export interface components {
     headers: never;
     pathItems: never;
 }
+export type TopicStatus = components['schemas']['TopicStatus'];
 export type CreateTopicBodyDto = components['schemas']['CreateTopicBodyDto'];
+export type UnitStatus = components['schemas']['UnitStatus'];
 export type TopicDto = components['schemas']['TopicDto'];
+export type PartStatus = components['schemas']['PartStatus'];
 export type PartDto = components['schemas']['PartDto'];
 export type UnitDto = components['schemas']['UnitDto'];
 export type UpdateTopicBodyDto = components['schemas']['UpdateTopicBodyDto'];
@@ -524,6 +527,7 @@ export type CreateUnitBodyDto = components['schemas']['CreateUnitBodyDto'];
 export type UpdateUnitBodyDto = components['schemas']['UpdateUnitBodyDto'];
 export type CreatePartBodyDto = components['schemas']['CreatePartBodyDto'];
 export type UpdatePartBodyDto = components['schemas']['UpdatePartBodyDto'];
+export type SubjectStatus = components['schemas']['SubjectStatus'];
 export type SubjectDto = components['schemas']['SubjectDto'];
 export type CreateSubjectBodyDto = components['schemas']['CreateSubjectBodyDto'];
 export type UpdateSubjectBodyDto = components['schemas']['UpdateSubjectBodyDto'];
@@ -1223,24 +1227,4 @@ export interface operations {
             };
         };
     };
-}
-export enum TopicStatus {
-    completed = "completed",
-    in_progress = "in_progress",
-    pending = "pending"
-}
-export enum UnitStatus {
-    completed = "completed",
-    in_progress = "in_progress",
-    pending = "pending"
-}
-export enum PartStatus {
-    completed = "completed",
-    in_progress = "in_progress",
-    pending = "pending"
-}
-export enum SubjectStatus {
-    pending = "pending",
-    in_progress = "in_progress",
-    completed = "completed"
 }

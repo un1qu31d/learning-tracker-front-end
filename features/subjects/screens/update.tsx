@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -11,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { updateSubject } from "@/features/subjects/actions/update";
-import { SubjectDto, SubjectStatus } from "@/features/subjects/types";
+import { SubjectDto, SubjectStatusEnum } from "@/features/subjects/types";
 import Link from "next/link";
 
 interface Props {
@@ -59,11 +57,13 @@ export function UpdateSubjectScreen({ subject, subjects }: Props) {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={SubjectStatus.pending}>Pending</SelectItem>
-                <SelectItem value={SubjectStatus.in_progress}>
+                <SelectItem value={SubjectStatusEnum.PENDING}>
+                  Pending
+                </SelectItem>
+                <SelectItem value={SubjectStatusEnum.IN_PROGRESS}>
                   In Progress
                 </SelectItem>
-                <SelectItem value={SubjectStatus.completed}>
+                <SelectItem value={SubjectStatusEnum.COMPLETED}>
                   Completed
                 </SelectItem>
               </SelectContent>

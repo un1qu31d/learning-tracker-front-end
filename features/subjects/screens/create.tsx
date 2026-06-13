@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -11,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { createSubject } from "@/features/subjects/actions/create";
-import { SubjectDto, SubjectStatus } from "@/features/subjects/types";
+import { SubjectDto, SubjectStatusEnum } from "@/features/subjects/types";
 import Link from "next/link";
 
 interface Props {
@@ -52,16 +50,18 @@ export function CreateSubjectScreen({ subject, subjects }: Props) {
           </Field>
           <Field>
             <FieldLabel>Status</FieldLabel>
-            <Select name="status" defaultValue={SubjectStatus.pending}>
+            <Select name="status" defaultValue={SubjectStatusEnum.PENDING}>
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={SubjectStatus.pending}>Pending</SelectItem>
-                <SelectItem value={SubjectStatus.in_progress}>
+                <SelectItem value={SubjectStatusEnum.PENDING}>
+                  Pending
+                </SelectItem>
+                <SelectItem value={SubjectStatusEnum.IN_PROGRESS}>
                   In Progress
                 </SelectItem>
-                <SelectItem value={SubjectStatus.completed}>
+                <SelectItem value={SubjectStatusEnum.COMPLETED}>
                   Completed
                 </SelectItem>
               </SelectContent>
