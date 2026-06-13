@@ -38,15 +38,16 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
         <span>/</span>
         <span className="text-foreground">{subject.title}</span>
       </nav>
-
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">{subject.title}</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-bold">
+          <span>{subject.title}</span>
+          <span className="capitalize text-sm text-muted-foreground">
+            ({subject.status.replace("_", " ")})
+          </span>
+        </h1>
         <div className="flex gap-2">
-          <Button asChild variant="outline">
-            <Link href="/subjects">Back</Link>
-          </Button>
           <Button asChild>
-            <Link href={`/subjects/${subject.id}/create`}>Add Sub-Subject</Link>
+            <Link href={`/subjects/${subject.id}/create`}>Create Subject</Link>
           </Button>
           <Button asChild>
             <Link href={`/subjects/${subject.id}/update`}>Edit</Link>
@@ -58,41 +59,6 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
           </form>
         </div>
       </div>
-
-      <div className="flex max-w-lg flex-col gap-4 rounded-lg border p-6">
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">ID</span>
-          <span>{subject.id}</span>
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">Title</span>
-          <span>{subject.title}</span>
-        </div>
-        {subject.description && (
-          <div className="flex flex-col gap-1">
-            <span className="text-sm text-muted-foreground">Description</span>
-            <span>{subject.description}</span>
-          </div>
-        )}
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">Status</span>
-          <span className="capitalize">{subject.status.replace("_", " ")}</span>
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">Parent Subject</span>
-          {subject.parent?.id != null ? (
-            <Link
-              href={`/subjects/${subject.parent.id}`}
-              className="hover:underline"
-            >
-              #{subject.parent.id}
-            </Link>
-          ) : (
-            <span className="text-muted-foreground">None</span>
-          )}
-        </div>
-      </div>
-
       <div className="flex flex-col gap-4">
         <h2 className="text-lg font-semibold">Subjects</h2>
         <DataTable columns={columns} data={subjects} />
