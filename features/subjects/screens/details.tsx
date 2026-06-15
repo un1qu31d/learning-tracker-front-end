@@ -1,6 +1,7 @@
 import { DataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { deleteSubject } from "@/features/subjects/actions/delete";
+import { Statistics } from "@/features/subjects/components/statistics";
 import { columns } from "@/features/subjects/components/table/columns";
 import { SubjectDto } from "@/features/subjects/types";
 import Link from "next/link";
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
-  const deleteWithId = deleteSubject.bind(null, subject.id);
+  const deleteWithParams = deleteSubject.bind(null, subject.id);
 
   return (
     <div className="flex flex-col gap-6 p-6">
@@ -52,17 +53,15 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
           <Button asChild>
             <Link href={`/subjects/${subject.id}/update`}>Edit</Link>
           </Button>
-          <form action={deleteWithId}>
+          <form action={deleteWithParams}>
             <Button type="submit" variant="destructive">
               Delete
             </Button>
           </form>
         </div>
       </div>
-      <div className="flex flex-col gap-4">
-        <h2 className="text-lg font-semibold">Subjects</h2>
-        <DataTable columns={columns} data={subjects} />
-      </div>
+      <Statistics subjects={subjects} />
+      <DataTable columns={columns} data={subjects} />
     </div>
   );
 }

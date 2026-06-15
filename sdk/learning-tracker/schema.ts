@@ -444,6 +444,11 @@ export interface components {
              */
             id: number;
             /**
+             * @description The
+             * @example 1
+             */
+            sequence: number;
+            /**
              * @description The title of the subject
              * @example JavaScript Fundamentals
              */
@@ -466,6 +471,11 @@ export interface components {
         };
         CreateSubjectBodyDto: {
             /**
+             * @description The
+             * @example 1
+             */
+            sequence: number;
+            /**
              * @description The title of the subject
              * @example JavaScript Fundamentals
              */
@@ -487,6 +497,11 @@ export interface components {
             children?: components["schemas"]["SubjectDto"][];
         };
         UpdateSubjectBodyDto: {
+            /**
+             * @description The
+             * @example 1
+             */
+            sequence: number;
             /**
              * @description The title of the subject
              * @example JavaScript Fundamentals

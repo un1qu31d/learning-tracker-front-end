@@ -3,7 +3,7 @@ import client from "@/sdk/learning-tracker";
 import { notFound } from "next/navigation";
 
 interface Props {
-  params: Promise<{ id: string }>;
+  params: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 async function buildAncestors(

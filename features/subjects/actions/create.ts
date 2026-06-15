@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import qs from "qs";
 
 export async function createSubject(formData: FormData) {
+  const sequence = Number(formData.get("sequence"));
   const title = formData.get("title") as string;
   const description = formData.get("description") as string;
   const status = formData.get("status") as SubjectStatus;
@@ -15,6 +16,7 @@ export async function createSubject(formData: FormData) {
 
   await client.POST("/subjects", {
     body: {
+      sequence,
       title,
       status,
       ...(description && { description }),
@@ -24,6 +26,8 @@ export async function createSubject(formData: FormData) {
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
 
-  revalidatePath("/subjects");
-  redirect("/subjects");
+  const path = parent ? `/subjects/${parent.id}` : `/subjects`;
+
+  revalidatePath(path);
+  redirect(path);
 }

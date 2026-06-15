@@ -4,7 +4,7 @@ import client from "@/sdk/learning-tracker";
 import { notFound } from "next/navigation";
 
 interface Props {
-  params: Promise<{ id: string }>;
+  params: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 export default async function CreateSubjectPage({ params }: Props) {

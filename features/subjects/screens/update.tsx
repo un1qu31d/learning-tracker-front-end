@@ -9,16 +9,21 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { updateSubject } from "@/features/subjects/actions/update";
-import { SubjectDto, SubjectStatusEnum } from "@/features/subjects/types";
+import {
+  SourceParam,
+  SubjectDto,
+  SubjectStatusEnum,
+} from "@/features/subjects/types";
 import Link from "next/link";
 
 interface Props {
   subject: SubjectDto;
   subjects: SubjectDto[];
+  source: string;
 }
 
-export function UpdateSubjectScreen({ subject, subjects }: Props) {
-  const updateWithId = updateSubject.bind(null, subject.id);
+export function UpdateSubjectScreen({ subject, subjects, source }: Props) {
+  const updateWithParams = updateSubject.bind(null, subject.id, source);
   const otherSubjects = subjects.filter((s) => s.id !== subject.id);
 
   return (
@@ -26,11 +31,25 @@ export function UpdateSubjectScreen({ subject, subjects }: Props) {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Edit Subject</h1>
         <Button asChild variant="outline">
-          <Link href={`/subjects/${subject.id}`}>Back</Link>
+          <Link
+            href={`/subjects/${source === SourceParam.PARENT ? subject.parent?.id : subject.id}`}
+          >
+            Back
+          </Link>
         </Button>
       </div>
-      <form action={updateWithId} className="flex max-w-lg flex-col gap-4">
+      <form action={updateWithParams} className="flex max-w-lg flex-col gap-4">
         <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="sequence">Sequence</FieldLabel>
+            <Input
+              id="sequence"
+              name="sequence"
+              type="number"
+              required
+              defaultValue={subject.sequence}
+            />
+          </Field>
           <Field>
             <FieldLabel htmlFor="title">Title</FieldLabel>
             <Input

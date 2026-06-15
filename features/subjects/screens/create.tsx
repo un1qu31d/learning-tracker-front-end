@@ -31,6 +31,19 @@ export function CreateSubjectScreen({ subject, subjects }: Props) {
       <form action={createSubject} className="flex max-w-lg flex-col gap-4">
         <FieldGroup>
           <Field>
+            <FieldLabel htmlFor="sequence">Sequence</FieldLabel>
+            <Input
+              id="sequence"
+              name="sequence"
+              type="number"
+              defaultValue={
+                parent != null ? (parent.children?.length ?? 0) + 1 : 1
+              }
+              required
+              placeholder="Subject sequence"
+            />
+          </Field>
+          <Field>
             <FieldLabel htmlFor="title">Title</FieldLabel>
             <Input
               id="title"

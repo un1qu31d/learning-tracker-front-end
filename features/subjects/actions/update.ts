@@ -5,8 +5,14 @@ import { SubjectStatus } from "@/sdk/learning-tracker/schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import qs from "qs";
+import { SourceParam } from "../types";
 
-export async function updateSubject(id: number, formData: FormData) {
+export async function updateSubject(
+  id: number,
+  source: string,
+  formData: FormData,
+) {
+  const sequence = Number(formData.get("sequence"));
   const title = formData.get("title") as string;
   const description = formData.get("description") as string;
   const status = formData.get("status") as SubjectStatus;
@@ -16,6 +22,7 @@ export async function updateSubject(id: number, formData: FormData) {
   await client.PUT("/subjects/{id}", {
     params: { path: { id } },
     body: {
+      sequence,
       title,
       status,
       ...(description && { description }),
@@ -25,7 +32,8 @@ export async function updateSubject(id: number, formData: FormData) {
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
 
-  revalidatePath("/subjects");
-  revalidatePath(`/subjects/${id}`);
-  redirect(`/subjects/${id}`);
+  const path = `/subjects/${source === SourceParam.PARENT ? parent.id : id}`;
+
+  revalidatePath(path);
+  redirect(path);
 }

@@ -1,5 +1,6 @@
 import { DataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
+import { Statistics } from "@/features/subjects/components/statistics";
 import { columns } from "@/features/subjects/components/table/columns";
 import { SubjectDto } from "@/features/subjects/types";
 import Link from "next/link";
@@ -17,6 +18,7 @@ export function SubjectsScreen({ subjects }: Props) {
           <Link href="/subjects/create">Create Subject</Link>
         </Button>
       </div>
+      <Statistics subjects={subjects} />
       <DataTable columns={columns} data={subjects} />
     </div>
   );

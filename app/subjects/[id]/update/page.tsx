@@ -4,11 +4,16 @@ import client from "@/sdk/learning-tracker";
 import { notFound } from "next/navigation";
 
 interface Props {
-  params: Promise<{ id: string }>;
+  params: Promise<{ [key: string]: string | string[] | undefined }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function UpdateSubjectPage({ params }: Props) {
+export default async function UpdateSubjectPage({
+  params,
+  searchParams,
+}: Props) {
   const { id } = await params;
+  const { source = "" } = await searchParams;
 
   const [{ data: subject }, { data: rootSubjects = [] }] = await Promise.all([
     client.GET("/subjects/{id}", {
@@ -22,5 +27,11 @@ export default async function UpdateSubjectPage({ params }: Props) {
 
   if (!subject) notFound();
 
-  return <UpdateSubjectScreen subject={subject} subjects={subjects} />;
+  return (
+    <UpdateSubjectScreen
+      subject={subject}
+      subjects={subjects}
+      source={source?.toString()}
+    />
+  );
 }
