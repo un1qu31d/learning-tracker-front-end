@@ -43,7 +43,7 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <span>{subject.title}</span>
           <span className="capitalize text-sm text-muted-foreground">
-            ({subject.status.replace("_", " ")})
+            {subject.children?.length ? "" : `(${subject.status})`}
           </span>
         </h1>
         <div className="flex gap-2">

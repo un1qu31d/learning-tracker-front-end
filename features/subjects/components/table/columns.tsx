@@ -31,9 +31,7 @@ export const columns: ColumnDef<SubjectDto>[] = [
       row.original.children?.length ? (
         ""
       ) : (
-        <span className="capitalize">
-          {row.original.status.replace("_", " ")}
-        </span>
+        <span className="capitalize">{row.original.status}</span>
       ),
   },
   {
