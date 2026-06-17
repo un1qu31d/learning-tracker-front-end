@@ -25,7 +25,9 @@ export function CreateSubjectScreen({ subject, subjects }: Props) {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Create Subject</h1>
         <Button asChild variant="outline">
-          <Link href="/subjects">Back</Link>
+          <Link href={parent ? `/subjects/${parent.id}` : `/subjects`}>
+            Back
+          </Link>
         </Button>
       </div>
       <form action={createSubject} className="flex max-w-lg flex-col gap-4">
@@ -63,7 +65,7 @@ export function CreateSubjectScreen({ subject, subjects }: Props) {
           </Field>
           <Field>
             <FieldLabel>Status</FieldLabel>
-            <Select name="status" defaultValue={SubjectStatusEnum.PENDING}>
+            <Select name="status" defaultValue={SubjectStatusEnum.COMPLETED}>
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
