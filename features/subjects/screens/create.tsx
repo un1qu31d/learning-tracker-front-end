@@ -65,7 +65,7 @@ export function CreateSubjectScreen({ subject, subjects }: Props) {
           </Field>
           <Field>
             <FieldLabel>Status</FieldLabel>
-            <Select name="status" defaultValue={SubjectStatusEnum.COMPLETED}>
+            <Select name="status" defaultValue={SubjectStatusEnum.PENDING}>
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>

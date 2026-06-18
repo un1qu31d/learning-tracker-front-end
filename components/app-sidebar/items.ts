@@ -17,9 +17,4 @@ export const items: ItemI[] = [
     url: "/topics",
     icon: Layers,
   },
-  {
-    title: "Stocks",
-    url: "/stocks",
-    icon: TrendingUp,
-  },
 ];
