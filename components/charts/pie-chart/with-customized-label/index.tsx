@@ -37,6 +37,8 @@ const renderCustomizedLabel = ({
 export default function PieChartWithCustomizedLabel({
   data,
   isAnimationActive = true,
+  hideLabel = false,
+  hideLegend = false,
 }: {
   data: {
     name: string;
@@ -44,13 +46,13 @@ export default function PieChartWithCustomizedLabel({
     fill: string;
   }[];
   isAnimationActive?: boolean;
+  hideLabel?: boolean;
+  hideLegend?: boolean;
 }) {
   return (
     <PieChart
       style={{
         width: "100%",
-        maxWidth: "500px",
-        maxHeight: "80vh",
         aspectRatio: 1,
       }}
       responsive
@@ -58,11 +60,11 @@ export default function PieChartWithCustomizedLabel({
       <Pie
         data={data}
         labelLine={false}
-        label={renderCustomizedLabel}
+        label={hideLabel ? false : renderCustomizedLabel}
         dataKey="value"
         isAnimationActive={isAnimationActive}
       />
-      <Legend />
+      {!hideLegend && <Legend />}
     </PieChart>
   );
 }

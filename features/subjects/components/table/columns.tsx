@@ -1,10 +1,13 @@
 "use client";
 
+import PieChartWithCustomizedLabel from "@/components/charts/pie-chart/with-customized-label";
 import { ColumnDef } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { deleteSubject } from "@/features/subjects/actions/delete";
 import { SourceParam, SubjectDto } from "@/features/subjects/types";
 import Link from "next/link";
+import { COMPLETEDCOLOR, INPROGRESSCOLOR, PENDINGCOLOR } from "../../consts";
+import { calculateProgress } from "../../utils";
 
 export const columns: ColumnDef<SubjectDto>[] = [
   {
@@ -27,12 +30,36 @@ export const columns: ColumnDef<SubjectDto>[] = [
   {
     accessorKey: "status",
     header: "Status",
-    cell: ({ row }) =>
-      row.original.children?.length ? (
-        ""
-      ) : (
-        <span className="capitalize">{row.original.status}</span>
-      ),
+    cell: ({ row }) => {
+      if (row.original.children?.length) {
+        const progress = calculateProgress(row.original.children);
+
+        const progressData = [
+          { name: "Pending", value: progress.pending, fill: PENDINGCOLOR },
+          {
+            name: "In Progress",
+            value: progress.inProgress,
+            fill: INPROGRESSCOLOR,
+          },
+          {
+            name: "Completed",
+            value: progress.completed,
+            fill: COMPLETEDCOLOR,
+          },
+        ];
+        return (
+          <div className="w-10">
+            <PieChartWithCustomizedLabel
+              data={progressData}
+              hideLegend
+              hideLabel
+            />
+          </div>
+        );
+      } else {
+        return <span className="capitalize">{row.original.status}</span>;
+      }
+    },
   },
   {
     id: "actions",
