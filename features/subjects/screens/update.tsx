@@ -32,7 +32,7 @@ export function UpdateSubjectScreen({ subject, subjects, source }: Props) {
         <h1 className="text-2xl font-bold">Edit Subject</h1>
         <Button asChild variant="outline">
           <Link
-            href={`/subjects/${source === SourceParam.PARENT ? subject.parent?.id : subject.id}`}
+            href={`/subjects/${source === SourceParam.LISTING ? (subject.parent ? subject.parent?.id : "") : subject.id}`}
           >
             Back
           </Link>

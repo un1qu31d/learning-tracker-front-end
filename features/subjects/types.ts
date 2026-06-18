@@ -3,7 +3,7 @@ import { SubjectStatus as SubjectStatusType } from "@/sdk/learning-tracker/schem
 import { EnumRecord } from "./utils";
 
 export const SourceParam = {
-  PARENT: "parent",
+  LISTING: "listing",
 } as const;
 
 export const SubjectStatusEnum: EnumRecord<SubjectStatusType> = {

@@ -32,7 +32,7 @@ export async function updateSubject(
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
 
-  const path = `/subjects/${source === SourceParam.PARENT ? parent.id : id}`;
+  const path = `/subjects/${source === SourceParam.LISTING ? (parent ? parent.id : "") : id}`;
 
   revalidatePath(path);
   redirect(path);
