@@ -1,3 +1,4 @@
+import { MarkdownEditor } from "@/components/markdown-editor";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -38,7 +39,7 @@ export function UpdateSubjectScreen({ subject, subjects, source }: Props) {
           </Link>
         </Button>
       </div>
-      <form action={updateWithParams} className="flex max-w-lg flex-col gap-4">
+      <form action={updateWithParams} className="flex flex-col gap-4">
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="sequence">Sequence</FieldLabel>
@@ -68,6 +69,10 @@ export function UpdateSubjectScreen({ subject, subjects, source }: Props) {
               placeholder="Optional description"
               className="h-24 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             />
+          </Field>
+          <Field>
+            <FieldLabel>Note</FieldLabel>
+            <MarkdownEditor name="note" defaultValue={subject.note ?? ""} />
           </Field>
           <Field>
             <FieldLabel>Status</FieldLabel>

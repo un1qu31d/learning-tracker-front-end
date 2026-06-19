@@ -15,6 +15,7 @@ export async function updateSubject(
   const sequence = Number(formData.get("sequence"));
   const title = formData.get("title") as string;
   const description = formData.get("description") as string;
+  const note = formData.get("note") as string;
   const status = formData.get("status") as SubjectStatus;
   const parentRaw = formData.get("parent") as string;
   const parent = parentRaw ? JSON.parse(parentRaw) : null;
@@ -26,6 +27,7 @@ export async function updateSubject(
       title,
       status,
       ...(description && { description }),
+      ...(note && { note }),
       parent: parent ? parent : null,
     },
     bodySerializer: qs.stringify,

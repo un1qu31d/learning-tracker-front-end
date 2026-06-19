@@ -1,4 +1,5 @@
 import { DataTable } from "@/components/data-table";
+import { MarkdownPreview } from "@/components/markdown-preview";
 import { Button } from "@/components/ui/button";
 import { deleteSubject } from "@/features/subjects/actions/delete";
 import { Statistics } from "@/features/subjects/components/statistics";
@@ -60,6 +61,11 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
           </form>
         </div>
       </div>
+      {subject.note && (
+        <div className="rounded-lg border border-border p-4">
+          <MarkdownPreview content={subject.note} />
+        </div>
+      )}
       <Statistics subjects={subjects} />
       <DataTable columns={columns} data={subjects} />
     </div>

@@ -103,6 +103,12 @@ export interface components {
              */
             description?: string;
             /**
+             * @description An optional markdown note for the subject
+             * @example ## Resources
+             *     - [MDN](https://developer.mozilla.org)
+             */
+            note?: string;
+            /**
              * @description The completion status of the subject
              * @default pending
              * @example pending
@@ -130,6 +136,12 @@ export interface components {
              */
             description?: string;
             /**
+             * @description An optional markdown note for the subject
+             * @example ## Resources
+             *     - [MDN](https://developer.mozilla.org)
+             */
+            note?: string;
+            /**
              * @description The completion status of the subject
              * @default pending
              * @example pending
@@ -156,6 +168,12 @@ export interface components {
              * @example Core concepts of JavaScript including variables, functions, and closures.
              */
             description?: string;
+            /**
+             * @description An optional markdown note for the subject
+             * @example ## Resources
+             *     - [MDN](https://developer.mozilla.org)
+             */
+            note?: string;
             /**
              * @description The completion status of the subject
              * @default pending

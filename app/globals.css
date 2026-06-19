@@ -128,3 +128,42 @@
     @apply font-sans;
   }
 }
+
+@layer components {
+  .markdown-preview h1,
+  .markdown-preview h2,
+  .markdown-preview h3,
+  .markdown-preview h4,
+  .markdown-preview h5,
+  .markdown-preview h6 {
+    @apply font-semibold leading-tight mt-4 mb-2;
+  }
+  .markdown-preview h1 { @apply text-2xl; }
+  .markdown-preview h2 { @apply text-xl; }
+  .markdown-preview h3 { @apply text-lg; }
+  .markdown-preview p { @apply mb-3 leading-relaxed; }
+  .markdown-preview ul { @apply list-disc pl-5 mb-3 space-y-1; }
+  .markdown-preview ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+  .markdown-preview li { @apply leading-relaxed; }
+  .markdown-preview a { @apply text-primary underline underline-offset-2; }
+  .markdown-preview blockquote {
+    @apply border-l-4 border-border pl-4 italic text-muted-foreground my-3;
+  }
+  .markdown-preview code {
+    @apply bg-muted text-foreground rounded px-1 py-0.5 text-xs font-mono;
+  }
+  .markdown-preview pre {
+    @apply bg-muted rounded-lg p-4 overflow-x-auto my-3;
+  }
+  .markdown-preview pre code { @apply bg-transparent p-0; }
+  .markdown-preview hr { @apply border-border my-4; }
+  .markdown-preview table { @apply w-full border-collapse my-3; }
+  .markdown-preview th,
+  .markdown-preview td {
+    @apply border border-border px-3 py-1.5 text-left;
+  }
+  .markdown-preview th { @apply bg-muted font-semibold; }
+  .markdown-preview img { @apply max-w-full rounded; }
+  .markdown-preview strong { @apply font-semibold; }
+  .markdown-preview em { @apply italic; }
+}
