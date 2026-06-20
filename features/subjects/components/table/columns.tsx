@@ -5,6 +5,7 @@ import { ColumnDef } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { deleteSubject } from "@/features/subjects/actions/delete";
 import { SourceParam, SubjectDto } from "@/features/subjects/types";
+import { Delete, Edit } from "lucide-react";
 import Link from "next/link";
 import { COMPLETEDCOLOR, INPROGRESSCOLOR, PENDINGCOLOR } from "../../consts";
 import { calculateProgress } from "../../utils";
@@ -26,6 +27,7 @@ export const columns: ColumnDef<SubjectDto>[] = [
         {row.original.title}
       </Link>
     ),
+    size: 1800,
   },
   {
     accessorKey: "status",
@@ -69,18 +71,19 @@ export const columns: ColumnDef<SubjectDto>[] = [
       const deleteWithParams = deleteSubject.bind(null, id);
       return (
         <div className="flex gap-2">
-          <Button asChild size="sm" variant="outline">
+          <Button asChild size="icon" variant="outline">
             <Link href={`/subjects/${id}/update?source=${SourceParam.LISTING}`}>
-              Edit
+              <Edit />
             </Link>
           </Button>
           <form action={deleteWithParams}>
-            <Button size="sm" variant="destructive" type="submit">
-              Delete
+            <Button size="icon" variant="destructive" type="submit">
+              <Delete />
             </Button>
           </form>
         </div>
       );
     },
+    size: 72,
   },
 ];
