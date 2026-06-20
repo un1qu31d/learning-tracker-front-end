@@ -1,27 +1,10 @@
 import { SubjectDetailsScreen } from "@/features/subjects/screens/details";
+import { buildAncestors } from "@/features/subjects/utils";
 import client from "@/sdk/learning-tracker";
 import { notFound } from "next/navigation";
 
 interface Props {
   params: Promise<{ [key: string]: string | string[] | undefined }>;
-}
-
-async function buildAncestors(
-  parentId: number | null | undefined,
-): Promise<Array<{ id: number; title: string }>> {
-  const ancestors: Array<{ id: number; title: string }> = [];
-  let currentId = parentId ?? null;
-
-  while (currentId != null) {
-    const { data } = await client.GET("/subjects/{id}", {
-      params: { path: { id: currentId } },
-    });
-    if (!data) break;
-    ancestors.unshift({ id: data.id, title: data.title });
-    currentId = data.parent?.id ?? null;
-  }
-
-  return ancestors;
 }
 
 export default async function SubjectPage({ params }: Props) {

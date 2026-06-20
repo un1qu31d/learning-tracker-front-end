@@ -1,7 +1,11 @@
 import PieChartWithCustomizedLabel from "@/components/charts/pie-chart/with-customized-label";
+import {
+  COMPLETEDCOLOR,
+  INPROGRESSCOLOR,
+  PENDINGCOLOR,
+} from "@/features/subjects/consts";
 import { SubjectDto } from "@/features/subjects/types";
 import { calculateProgress } from "@/features/subjects/utils";
-import { COMPLETEDCOLOR, INPROGRESSCOLOR, PENDINGCOLOR } from "../../consts";
 
 interface Props {
   subjects: SubjectDto[];
@@ -21,7 +25,7 @@ export function Statistics({ subjects }: Props) {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 ">
+    <div className="grid md:grid-cols-2 gap-6 p-6 ">
       <PieChartWithCustomizedLabel data={progressData} />
     </div>
   );

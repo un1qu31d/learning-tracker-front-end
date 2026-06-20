@@ -13,3 +13,7 @@ export const SubjectStatusEnum: EnumRecord<SubjectStatusType> = {
 } as const;
 
 export type SubjectDto = SubjectDtoType;
+
+export type HighlightedSubjectDto = SubjectDtoType & {
+  ancestors?: SubjectDto[];
+};

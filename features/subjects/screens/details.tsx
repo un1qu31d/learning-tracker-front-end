@@ -66,7 +66,11 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
           <MarkdownPreview content={subject.note} />
         </div>
       )}
-      <Statistics subjects={subjects} />
+      <div className="grid md:grid-cols-3 gap-4">
+        <div className="md:col-span-2">
+          <Statistics subjects={subjects} />
+        </div>
+      </div>
       <DataTable columns={columns} data={subjects} />
     </div>
   );

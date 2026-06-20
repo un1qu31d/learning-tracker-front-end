@@ -1,8 +1,8 @@
 "use client";
 
+import { MarkdownPreview } from "@/components/markdown-preview";
 import Editor from "@monaco-editor/react";
 import { useRef, useState } from "react";
-import { MarkdownPreview } from "../markdown-preview";
 
 interface Props {
   name: string;

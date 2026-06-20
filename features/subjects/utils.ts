@@ -1,4 +1,5 @@
 import { SubjectDto } from "@/features/subjects/types";
+import client from "@/sdk/learning-tracker";
 
 export type SubjectStatisticsDto = {
   pending: number;
@@ -83,4 +84,22 @@ export function calculateProgress(subjects: SubjectDto[]): SubjectProgressDto {
       0,
     ),
   };
+}
+
+export async function buildAncestors(
+  parentId: number | undefined,
+): Promise<Array<SubjectDto>> {
+  const ancestors: Array<SubjectDto> = [];
+  let currentId = parentId ?? null;
+
+  while (currentId != null) {
+    const { data: parent } = await client.GET("/subjects/{id}", {
+      params: { path: { id: currentId } },
+    });
+    if (!parent) break;
+    ancestors.unshift(parent);
+    currentId = parent.parent?.id ?? null;
+  }
+
+  return ancestors;
 }

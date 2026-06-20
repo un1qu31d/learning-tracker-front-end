@@ -28,8 +28,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve all root subjects
-         * @description Fetches all top-level subjects (those without a parent). Each subject includes its children.
+         * Retrieve subjects
+         * @description Fetches subjects with optional filters. Defaults to root subjects (those without a parent). Each result includes its children recursively.
          */
         get: operations["SubjectsController_getAllSubjects"];
         put?: never;
@@ -217,14 +217,21 @@ export interface operations {
     };
     SubjectsController_getAllSubjects: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Filter by subject status */
+                status?: components["schemas"]["SubjectStatus"];
+                /** @description Filter by title (case-insensitive partial match) */
+                title?: string;
+                /** @description Filter by parent subject ID. If omitted, returns only root subjects. */
+                parentId?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description List of root subjects retrieved successfully. */
+            /** @description List of subjects retrieved successfully. */
             200: {
                 headers: {
                     [name: string]: unknown;

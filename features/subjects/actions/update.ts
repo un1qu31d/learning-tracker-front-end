@@ -1,11 +1,11 @@
 "use server";
 
+import { SourceParam } from "@/features/subjects/types";
 import client from "@/sdk/learning-tracker";
 import { SubjectStatus } from "@/sdk/learning-tracker/schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import qs from "qs";
-import { SourceParam } from "../types";
 
 export async function updateSubject(
   id: number,
