@@ -15,6 +15,7 @@ export const columns: ColumnDef<SubjectDto>[] = [
     accessorKey: "sequence",
     header: "Sequence",
     cell: ({ row }) => <span>{row.original.sequence}</span>,
+    size: undefined,
   },
   {
     accessorKey: "title",
@@ -62,6 +63,7 @@ export const columns: ColumnDef<SubjectDto>[] = [
         return <span className="capitalize">{row.original.status}</span>;
       }
     },
+    size: undefined,
   },
   {
     id: "actions",
