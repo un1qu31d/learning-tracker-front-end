@@ -84,6 +84,6 @@ export const columns: ColumnDef<SubjectDto>[] = [
         </div>
       );
     },
-    size: 72,
+    size: undefined,
   },
 ];
