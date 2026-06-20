@@ -5,7 +5,7 @@ import { ColumnDef } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { deleteSubject } from "@/features/subjects/actions/delete";
 import { SourceParam, SubjectDto } from "@/features/subjects/types";
-import { Delete, Edit } from "lucide-react";
+import { Delete, Edit, Trash } from "lucide-react";
 import Link from "next/link";
 import { COMPLETEDCOLOR, INPROGRESSCOLOR, PENDINGCOLOR } from "../../consts";
 import { calculateProgress } from "../../utils";
@@ -80,7 +80,7 @@ export const columns: ColumnDef<SubjectDto>[] = [
           </Button>
           <form action={deleteWithParams}>
             <Button size="icon" variant="destructive" type="submit">
-              <Delete />
+              <Trash />
             </Button>
           </form>
         </div>
