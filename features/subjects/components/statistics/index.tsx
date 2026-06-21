@@ -1,11 +1,6 @@
 import PieChartWithCustomizedLabel from "@/components/charts/pie-chart/with-customized-label";
-import {
-  COMPLETEDCOLOR,
-  INPROGRESSCOLOR,
-  PENDINGCOLOR,
-} from "@/features/subjects/consts";
-import { SubjectDto } from "@/features/subjects/types";
-import { calculateProgress } from "@/features/subjects/utils";
+import { SubjectDto, SubjectStatusEnum } from "@/features/subjects/types";
+import { calculateProgress, statusColorsMap } from "@/features/subjects/utils";
 
 interface Props {
   subjects: SubjectDto[];
@@ -19,9 +14,21 @@ export function Statistics({ subjects }: Props) {
   const progress = calculateProgress(subjects);
 
   const progressData = [
-    { name: "Pending", value: progress.pending, fill: PENDINGCOLOR },
-    { name: "In Progress", value: progress.inProgress, fill: INPROGRESSCOLOR },
-    { name: "Completed", value: progress.completed, fill: COMPLETEDCOLOR },
+    {
+      name: "Pending",
+      value: progress.pending,
+      fill: statusColorsMap[SubjectStatusEnum.PENDING],
+    },
+    {
+      name: "In Progress",
+      value: progress.inProgress,
+      fill: statusColorsMap[SubjectStatusEnum.IN_PROGRESS],
+    },
+    {
+      name: "Completed",
+      value: progress.completed,
+      fill: statusColorsMap[SubjectStatusEnum.COMPLETED],
+    },
   ];
 
   return (
