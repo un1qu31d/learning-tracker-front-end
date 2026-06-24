@@ -7,13 +7,13 @@ import { useState } from "react";
 interface Props {
   name: string;
   defaultValue?: string;
-  height?: number;
+  height?: number | string;
 }
 
 export function MarkdownEditor({
   name,
   defaultValue = "",
-  height = 300,
+  height = "100%",
 }: Props) {
   const [value, setValue] = useState(defaultValue);
 
@@ -26,7 +26,7 @@ export function MarkdownEditor({
     <div className="grid grid-cols-2 gap-2">
       <div>
         <input type="hidden" name={name} value={value} />
-        <div className="overflow-hidden rounded-lg border border-input focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
+        <div className="h-full rounded-lg border border-input focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
           <Editor
             height={height}
             language="Markdown"
