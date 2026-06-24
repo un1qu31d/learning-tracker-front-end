@@ -30,7 +30,7 @@ export function CreateSubjectScreen({ subject, subjects }: Props) {
           </Link>
         </Button>
       </div>
-      <form action={createSubject} className="flex max-w-lg flex-col gap-4">
+      <form action={createSubject} className="flex flex-col gap-4">
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="sequence">Sequence</FieldLabel>
