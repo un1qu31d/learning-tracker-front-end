@@ -7,6 +7,7 @@ import { columns } from "@/features/subjects/components/table/columns";
 import { SubjectDto } from "@/features/subjects/types";
 import Link from "next/link";
 import { Fragment } from "react";
+import { StatusIcon } from "../components/status-icon";
 
 interface Props {
   subject: SubjectDto;
@@ -43,9 +44,7 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
       <div className="flex items-center justify-between">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <span>{subject.title}</span>
-          <span className="capitalize text-sm text-muted-foreground">
-            {subject.children?.length ? "" : `(${subject.status})`}
-          </span>
+          <StatusIcon subject={subject} />
         </h1>
         <div className="flex gap-2">
           <Button asChild>
@@ -66,12 +65,16 @@ export function SubjectDetailsScreen({ subject, subjects, ancestors }: Props) {
           <MarkdownPreview content={subject.note} />
         </div>
       )}
-      <div className="grid md:grid-cols-3 gap-4">
-        <div className="md:col-span-2">
-          <Statistics subjects={subjects} />
-        </div>
-      </div>
-      <DataTable columns={columns} data={subjects} />
+      {!!subjects.length && (
+        <>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="md:col-span-2">
+              <Statistics subjects={subjects} />
+            </div>
+          </div>
+          <DataTable columns={columns} data={subjects} />
+        </>
+      )}
     </div>
   );
 }
